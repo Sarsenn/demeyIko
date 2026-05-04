@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -29,7 +30,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={manrope.variable}>
-      <body className="antialiased bg-white text-gray-900">{children}</body>
+      <body className="antialiased bg-white text-gray-900">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
